@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GMZ Barber - Página Web 3D</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #000; /* Negro */
+            color: #FFD700; /* Dorado */
+            overflow-x: hidden;
+        }
+        header {
+            text-align: center;
+            padding: 50px;
+            background-color: #000;
+            color: #FFD700;
+            font-size: 2em;
+        }
+        section {
+            padding: 20px;
+            margin: 20px;
+            background-color: rgba(0, 0, 0, 0.8);
+            border-radius: 10px;
+            color: #FFD700;
+        }
+        .prices, .contact, .booking {
+            text-align: center;
+        }
+        .booking form {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .booking input, .booking select, .booking button {
+            margin: 10px;
+            padding: 10px;
+            border: 1px solid #FFD700;
+            background-color: #000;
+            color: #FFD700;
+            border-radius: 5px;
+        }
+        .booking button {
+            cursor: pointer;
+        }
+        .booking button:hover {
+            background-color: #FFD700;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>GMZ Barber</h1>
+    </header>
+
+    <section id="intro">
+        <h2>Introducción</h2>
+        <p>Me llamo Guillermo, soy un barbero de 16 años con 1 año y medio de experiencia dedicada a ofrecer cortes de pelo profesionales con atención al detalle. Trabajamos con materiales de excelente calidad para garantizar resultados impecables y duraderos. Nos enorgullece brindar una atención al cliente excepcional, creando un ambiente cómodo y moderno donde cada cliente se siente valorado. Nuestro compromiso es con la satisfacción total, adaptándonos a tus necesidades para lograr un estilo único y personalizado.</p>
+    </section>
+
+    <section class="prices">
+        <h2>Precios</h2>
+        <p>Corte de pelo + cejas (opcional): 5€</p>
+        <p>Corte de pelo + barba + cejas (opcional): 6€</p>
+    </section>
+
+    <section class="contact">
+        <h2>Contacto</h2>
+        <p>Síguenos en Instagram: <a href="https://www.instagram.com/gmz_barb3r" target="_blank" style="color: #FFD700;">@gmz_barb3r</a></p>
+    </section>
+
+    <section class="booking">
+        <h2>Reservar Cita</h2>
+        <p>Horarios disponibles:</p>
+        <ul>
+            <li>Lunes a Viernes: 16:00 - 21:00</li>
+            <li>Fines de semana: 11:00 - 13:30 y 16:00 - 20:00</li>
+        </ul>
+        <form id="booking-form">
+            <label for="date">Fecha:</label>
+            <input type="date" id="date" required>
+            
+            <label for="time">Hora:</label>
+            <select id="time" required>
+                <!-- Opciones se generan dinámicamente en JS -->
+            </select>
+            
+            <label for="service">Servicio:</label>
+            <select id="service" required>
+                <option value="corte-cejas">Corte de pelo + cejas (opcional) - 5€</option>
+                <option value="corte-barba-cejas">Corte de pelo + barba + cejas (opcional) - 6€</option>
+            </select>
+            
+            <label for="name">Nombre:</label>
+            <input type="text" id="name" required>
+            
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+            
+            <button type="submit">Reservar</button>
+        </form>
+        <p id="confirmation" style="display: none;">¡Cita reservada! Te contactaremos pronto.</p>
+    </section>
+
+    <script>
+        // Sistema de reserva (igual que antes)
+        const timeSelect = document.getElementById('time');
+        const bookingForm = document.getElementById('booking-form');
+        const confirmation = document.getElementById('confirmation');
+
+        function updateTimes() {
+            const dateInput = document.getElementById('date');
+            const selectedDate = new Date(dateInput.value);
+            const day = selectedDate.getDay();
+            timeSelect.innerHTML = '';
+
+            let times = [];
+            if (day >= 1 && day <= 5) {
+                for (let h = 16; h <= 20; h++) {
+                    times.push(`${h}:00`, `${h}:30`);
+                }
+            } else if (day === 0 || day === 6) {
+                for (let h = 11; h <= 13; h++) {
+                    times.push(`${h}:00`, `${h}:30`);
+                }
+                for (let h = 16; h <= 19; h++) {
+                    times.push(`${h}:00`, `${h}:30`);
+                }
+            }
+
+            times.forEach(time => {
+                const option = document.createElement('option');
+                option.value = time;
+                option.textContent = time;
+                timeSelect.appendChild(option);
+            });
+        }
+
+        document.getElementById('date').addEventListener('change', updateTimes);
+
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            confirmation.style.display = 'block';
+            setTimeout(() => confirmation.style.display = 'none', 3000);
+        });
+    </script>
+</body>
+</html>
